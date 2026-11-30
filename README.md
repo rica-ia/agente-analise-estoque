@@ -12,7 +12,7 @@
   <img alt="pytest 52 aprovados" src="https://img.shields.io/badge/pytest-52%20aprovados-168044?style=for-the-badge&amp;logo=pytest&amp;logoColor=white">
 </p>
 
-[Identificação](#identificacao) · [Tecnologias](#tecnologias) · [Arquitetura](#arquitetura) · [Confiabilidade](#confiabilidade) · [Execução](#execucao) · [Automação](#automacao) · [Testes](#testes) · [Limitações](#limitacoes) · [Critérios](#criterios) · [Vídeo](#video) · [Transparência](#transparencia)
+[Identificação](#identificacao) · [Tecnologias](#tecnologias) · [Arquitetura](#arquitetura) · [Confiabilidade](#confiabilidade) · [Execução](#execucao) · [Automação](#automacao) · [Testes](#testes) · [Estrutura](#estrutura) · [Limitações](#limitacoes) · [Critérios](#criterios) · [Vídeo](#video) · [Transparência](#transparencia)
 
 ---
 
@@ -121,7 +121,7 @@ $env:ESTOQUE_LLM_CHAVE = [System.Net.NetworkCredential]::new('', $credencial).Pa
 | Consultar agente | HTTP Request | `POST http://127.0.0.1:8001/analisar` com a pergunta sobre PRD-001 |
 | Resumo de conferência | Edit Fields | saída observável com resultado, parecer e número de consultas |
 
-**Execução.** Com os serviços ativos, execute `npx n8n@2.49.9` com Node.js 24 no mesmo computador. Abra o [editor local](http://127.0.0.1:5678), configure o acesso no primeiro uso e importe a [automação em JSON](automacao/conferencia.json) com **Import from File**. Clique em **Execute workflow** e confira o último nó. Em contêiner, configure o endereço do nó HTTP para alcançar o agente. A chave do modelo fica no processo Python. [Saídas observadas nos três nós](evidencias/automacao.json).
+**Execução.** O n8n roda localmente, instalado pelo npm sobre o Node.js 24, no mesmo computador do agente e sem Docker. Com os serviços ativos, execute `npx n8n@2.49.9`. Abra o [editor local](http://127.0.0.1:5678), configure o acesso no primeiro uso e importe a [automação em JSON](automacao/conferencia.json) com **Import from File**. Clique em **Execute workflow** e confira o último nó. Em contêiner, configure o endereço do nó HTTP para alcançar o agente. A chave do modelo fica no processo Python. [Saídas observadas nos três nós](evidencias/automacao.json).
 
 <a id="testes"></a>
 
@@ -136,9 +136,30 @@ $env:ESTOQUE_LLM_CHAVE = [System.Net.NetworkCredential]::new('', $credencial).Pa
 
 **Reprodução.** Repita os cenários pelos exemplos da página de consulta ou pelo terminal (`agente.py`). Para executar os 52 testes automatizados, que isolam o modelo e a API para exercitar falhas e limites de forma repetível, rode `.\.venv\Scripts\python.exe -m pytest -q`.
 
+<a id="estrutura"></a>
+
+## 8. Estrutura do repositório
+
+```text
+agente-analise-estoque/
+├── agente.py              # grafo LangGraph: estado, nós, transição condicional e encerramento
+├── modelo.py              # classificação da intenção pelo modelo de linguagem
+├── consulta_api.py        # ferramenta de consulta à API de Estoque
+├── servico.py             # serviço FastAPI com POST /analisar e a página de consulta
+├── estoque.html           # página de consulta
+├── automacao/
+│   └── conferencia.json   # workflow n8n exportado
+├── evidencias/            # entrada, esperado e observado de cada cenário
+├── docs/
+│   └── pergunta_agente.md # pergunta do agente e regras de interpretação
+├── tests/                 # 52 testes automatizados (pytest)
+├── requirements.txt
+└── requirements-dev.txt
+```
+
 <a id="limitacoes"></a>
 
-## 8. Principais limitações
+## 9. Principais limitações
 
 - Analisa um produto por pergunta; comparações entre vários códigos pedem que se escolha um.
 - O produto precisa ser identificado pelo código `PRD-XXX`; nomes como “mouse” não são resolvidos para código.
@@ -148,7 +169,7 @@ $env:ESTOQUE_LLM_CHAVE = [System.Net.NetworkCredential]::new('', $credencial).Pa
 
 <a id="criterios"></a>
 
-## 9. Cobertura dos critérios de avaliação
+## 10. Cobertura dos critérios de avaliação
 
 | Nº | Critério | Como o projeto atende | Evidência |
 |:---:|---|---|---|
@@ -159,16 +180,16 @@ $env:ESTOQUE_LLM_CHAVE = [System.Net.NetworkCredential]::new('', $credencial).Pa
 | 5 | Confiabilidade, segurança e supervisão | validação, falhas sem dado inventado, parada, credencial fora do código, somente leitura e decisão humana | [seção 4](#confiabilidade) |
 | 6 | Três cenários de teste | entrada, esperado, observado e evidência para os três cenários do enunciado e um adicional | [seção 7](#testes), [evidencias/](evidencias/produto_existente.json) |
 | 7 | README | objetivo, arquitetura, tecnologias, execução, integrações, testes e limitações | este documento |
-| 8 | Vídeo demonstrativo | até cinco minutos, cobrindo os cinco itens do 5.4 | [seção 10](#video) |
+| 8 | Vídeo demonstrativo | até cinco minutos, cobrindo os cinco itens do 5.4 | [seção 11](#video) |
 
 <a id="video"></a>
 
-## 10. Vídeo demonstrativo
+## 11. Vídeo demonstrativo
 
 O link da gravação é inserido nesta seção na versão submetida ao AVA.
 
 <a id="transparencia"></a>
 
-## 11. Transparência sobre o uso de IA
+## 12. Transparência sobre o uso de IA
 
 Ferramentas de inteligência artificial foram utilizadas como apoio na implementação e depuração, na elaboração dos testes, na revisão técnica e na preparação da documentação e da apresentação. O uso foi supervisionado pelo autor, que definiu os requisitos, revisou cada entrega, executou os testes e responde tecnicamente por todo o código submetido, como demonstrado no vídeo. O projeto utiliza a base fictícia e a API disponibilizadas pelo professor Wanderson Souza.
