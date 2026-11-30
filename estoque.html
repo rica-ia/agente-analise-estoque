@@ -14,6 +14,10 @@ button:disabled{opacity:.6;cursor:wait}.exemplos{display:flex;gap:8px;flex-wrap:
 article{margin:24px 0;padding:22px;background:white;border:1px solid #ccd6d1;border-left:5px solid #136452}
 p{margin:8px 0 16px}#percurso{font-size:.92rem;color:#405852}summary{cursor:pointer}
 pre{overflow:auto;max-height:23rem;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85rem}
+@media (prefers-color-scheme:dark){:root{color:#e6e8eb;background:#1d1d1d;color-scheme:dark}
+header,article{border-color:#2fa98a}textarea,button{background:#2a2a2a;color:#e6e8eb;border-color:#4a4f52}
+#analisar{background:#1f8a70;border-color:#2fa98a}article{background:#262626;border-color:#3a3d3f;border-left-color:#2fa98a}
+#percurso{color:#a9b4b1}}
 </style>
 <header><h1>Consulta de estoque</h1><p>Confira o saldo de um produto em relação ao mínimo cadastrado.</p></header>
 <main><form id="consulta"><label for="pergunta">Pergunta sobre o estoque</label>
