@@ -1,0 +1,99 @@
+{
+  "name": "Conferência de estoque",
+  "nodes": [
+    {
+      "name": "Iniciar conferência",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "id": "etapa-1",
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "name": "Consultar agente",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8001/analisar",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"pergunta\":\"Qual é a situação do estoque de PRD-001 e quanto falta para o mínimo?\"}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "etapa-2",
+      "position": [
+        500,
+        300
+      ]
+    },
+    {
+      "name": "Resumo de conferência",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "campo-0",
+              "name": "resultado",
+              "value": "={{ $json.erro || $json.rota }}",
+              "type": "string"
+            },
+            {
+              "id": "campo-1",
+              "name": "parecer",
+              "value": "={{ $json.mensagem }}",
+              "type": "string"
+            },
+            {
+              "id": "campo-2",
+              "name": "consultas",
+              "value": "={{ $json.consultas }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "etapa-3",
+      "position": [
+        760,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Iniciar conferência": {
+      "main": [
+        [
+          {
+            "node": "Consultar agente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar agente": {
+      "main": [
+        [
+          {
+            "node": "Resumo de conferência",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}
