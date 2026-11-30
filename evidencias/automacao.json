@@ -1,0 +1,39 @@
+{
+  "fluxo": "Conferência de estoque",
+  "entrada": {
+    "pergunta": "Qual é a situação do estoque de PRD-001 e quanto falta para o mínimo?"
+  },
+  "ultimo_no": "Resumo de conferência",
+  "saidas_por_no": {
+    "Iniciar conferência": {},
+    "Consultar agente": {
+      "pergunta": "Qual é a situação do estoque de PRD-001 e quanto falta para o mínimo?",
+      "rota": "consultar",
+      "codigo": "PRD-001",
+      "produto": {
+        "codigo": "PRD-001",
+        "nome": "Mouse sem fio",
+        "categoria": "Periféricos",
+        "unidade": "un",
+        "quantidade_atual": 5,
+        "estoque_minimo": 10
+      },
+      "mensagem": "PRD-001 · Mouse sem fio. Saldo de 5 un para um mínimo de 10 un. Estoque baixo. Faltam 5 un para atingir o mínimo.",
+      "consultas": 1,
+      "caminho": [
+        "interpretar",
+        "consultar",
+        "responder"
+      ],
+      "analise": {
+        "situacao": "baixo",
+        "faltam": 5
+      }
+    },
+    "Resumo de conferência": {
+      "resultado": "consultar",
+      "parecer": "PRD-001 · Mouse sem fio. Saldo de 5 un para um mínimo de 10 un. Estoque baixo. Faltam 5 un para atingir o mínimo.",
+      "consultas": 1
+    }
+  }
+}

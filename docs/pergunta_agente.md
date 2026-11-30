@@ -14,7 +14,7 @@ O código do produto é um parâmetro. A pergunta deve poder ser aplicada a qual
 
 ## Informações necessárias à resposta
 
-Código, nome, quantidade atual, estoque mínimo e unidade devem vir da API durante a consulta. A análise deverá informar também a situação do estoque e a diferença até o mínimo.
+Código, nome, quantidade atual, estoque mínimo e unidade vêm da API durante a consulta. A análise informa a situação do estoque e a diferença até o mínimo.
 
 | Condição, avaliada nesta ordem | Situação definida |
 |---|---|
@@ -25,7 +25,7 @@ Código, nome, quantidade atual, estoque mínimo e unidade devem vir da API dura
 
 A diferença para atingir o mínimo é `max(estoque_minimo - quantidade_atual, 0)`, expressa na unidade do produto. Essa referência matemática não estima demanda, prazo de compra ou quantidade ideal de aquisição. Quantidade zero com mínimo zero continua representando estoque esgotado, mesmo com diferença matemática zero.
 
-Na base inicial, `PRD-001` corresponde a Mouse sem fio, com quantidade atual de 5 un e estoque mínimo de 10 un. Para esses dados, a resposta esperada é estoque baixo e diferença de 5 un até o mínimo. Esse é um exemplo de aceitação da análise, cuja implementação pertence à construção do agente.
+Na base inicial, `PRD-001` corresponde a Mouse sem fio, com quantidade atual de 5 un e estoque mínimo de 10 un. Para esses dados, a resposta esperada é estoque baixo e diferença de 5 un até o mínimo. A [execução com o produto existente](../evidencias/produto_existente.json) registra a resposta observada.
 
 ## Limites de atuação
 

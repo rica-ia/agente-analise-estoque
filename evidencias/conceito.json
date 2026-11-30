@@ -1,0 +1,19 @@
+{
+  "entrada": "O que é estoque mínimo?",
+  "esperado": {
+    "rota": "conceito",
+    "topico": "minimo",
+    "consultas": 0
+  },
+  "observado": {
+    "pergunta": "O que é estoque mínimo?",
+    "rota": "conceito",
+    "topico": "minimo",
+    "mensagem": "Estoque mínimo é a quantidade de referência definida para um produto. Um saldo abaixo desse valor indica necessidade de atenção.",
+    "consultas": 0,
+    "caminho": [
+      "interpretar",
+      "responder"
+    ]
+  }
+}

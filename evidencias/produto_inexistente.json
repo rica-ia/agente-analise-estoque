@@ -1,0 +1,23 @@
+{
+  "entrada": "Qual é a disponibilidade do produto PRD-999?",
+  "esperado": {
+    "rota": "consultar",
+    "consultas": 1,
+    "erro": "produto_nao_encontrado",
+    "status_http": 404
+  },
+  "observado": {
+    "pergunta": "Qual é a disponibilidade do produto PRD-999?",
+    "rota": "consultar",
+    "codigo": "PRD-999",
+    "erro": "produto_nao_encontrado",
+    "status_http": 404,
+    "mensagem": "Produto não encontrado na API.",
+    "consultas": 1,
+    "caminho": [
+      "interpretar",
+      "consultar",
+      "responder"
+    ]
+  }
+}

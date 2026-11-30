@@ -1,0 +1,23 @@
+{
+  "entrada": "Qual é o saldo do produto PRD-503?",
+  "esperado": {
+    "rota": "consultar",
+    "consultas": 1,
+    "erro": "servico_indisponivel",
+    "status_http": 503
+  },
+  "observado": {
+    "pergunta": "Qual é o saldo do produto PRD-503?",
+    "rota": "consultar",
+    "codigo": "PRD-503",
+    "erro": "servico_indisponivel",
+    "status_http": 503,
+    "mensagem": "A API está temporariamente indisponível.",
+    "consultas": 1,
+    "caminho": [
+      "interpretar",
+      "consultar",
+      "responder"
+    ]
+  }
+}
