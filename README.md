@@ -248,7 +248,7 @@ agente-analise-estoque/
 
 ## 13. Vídeo demonstrativo
 
-O link da gravação é inserido nesta seção na versão submetida ao AVA.
+Demonstração em vídeo (4 min 55 s), cobrindo os cinco elementos do item 5.4: [assistir no Google Drive](https://drive.google.com/file/d/1_E55ZkP_tiC2vsMFKGD3VDBYzsu8NFqJ/view).
 
 <a id="creditos"></a>
 
